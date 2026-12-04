@@ -2,6 +2,10 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
+> [!TIP]
+> **Year-end offer: lifetime Pro for $2.90** (regular price $29.90) with code **`34RXCOCESR`**.
+> Buy on the [website](https://www.vsterm.com/vsbuy?lang=en), or from the purchase screen inside VsTerm, and enter the code at checkout.
+
 <p align="center">
   <img src="assets/branding/logo.png" alt="VsTerm" width="160" height="160">
 </p>

@@ -2,6 +2,10 @@
 
 [English](README.md) | **简体中文**
 
+> [!TIP]
+> **年末优惠：永久 Pro 仅需 2.9 美元**（原价 29.9 美元），折扣码 **`34RXCOCESR`**。
+> 在[官网](https://www.vsterm.com/vsbuy?lang=zh)或 VsTerm 内的购买界面下单，结算时输入折扣码即可。
+
 <p align="center">
   <img src="assets/branding/logo.png" alt="VsTerm" width="160" height="160">
 </p>
