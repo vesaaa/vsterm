@@ -8,6 +8,32 @@ On each `v*` tag, CI also syncs `README.md`, `README.zh-CN.md`, `CHANGELOG.md`,
 and `LICENSE` to the public `vesaaa/vsterm` main branch, and copies this file’s
 section for that version into the GitHub Release notes.
 
+## [1.5.11] — 2026-12-09
+
+### Added
+- **Command history**: the history panel now also lists the commands run on this server in earlier sessions, grouped by day with the most recent first. Commands of the current session stay on top, and search covers both.
+- **Servers**: a "Stand out" switch next to the colour tag. The server's tab is tinted and a band in the tag colour runs across the top of its window, so a production server is hard to miss. Off by default.
+- **macOS**: the title bar is merged into the menu row, which frees one row of height. Drag the empty part of the row to move the window; double-click it to zoom.
+- **Files**: each row shows the permissions and the modified time next to the size. A narrow panel hides permissions first, then the time.
+- **Account**: Preferences → Account has a Delete account button. It removes the account, its synced data in the cloud and its signed-in devices, after you type the email to confirm. Sessions saved on the computer stay.
+
+### Fixed
+- **Terminal**: text on a coloured cell background is kept readable. Folders that `ls` paints blue on green were nearly invisible in several themes.
+- **Terminal**: the block cursor covers the whole character on Chinese, Japanese and Korean text, and the character under it stays visible.
+- **Terminal**: full-screen programs such as vi, top and less no longer show fold marks, times or line numbers beside their content, and running one no longer breaks folding of the commands above it.
+- **macOS**: the external editor picker can select apps. It used to grey out every app, and choosing the Applications folder led to "Permission denied (os error 13)" when opening a remote file. A folder saved that way now asks for the editor again.
+
+### 中文
+- **新增**：命令历史：历史面板会同时列出这台服务器以往会话执行过的命令，按天分组、最近的在前。本次会话的命令仍在最上面，搜索两部分一起查。
+- **新增**：服务器：标签颜色旁新增"醒目提示"开关。打开后标签页带上标签色，窗口顶部显示一条标签色的色带，生产服务器一眼可辨。默认关闭。
+- **新增**：macOS：标题栏并入菜单行，省出一行高度。拖动菜单行空白处可移动窗口，双击缩放。
+- **新增**：文件：每行在大小旁边显示权限和修改时间。面板较窄时先隐藏权限，再隐藏时间。
+- **新增**：账号：偏好设置 → 账号里新增"删除账号"。输入邮箱确认后，账号、云端同步的数据和已登录设备一并删除，保存在本机的会话不受影响。
+- **修复**：终端：带背景色的文字保持可读。`ls` 里蓝字绿底的文件夹在多个主题下几乎看不清。
+- **修复**：终端：光标在中日韩文字上会盖住整个字，并且字仍然可见。
+- **修复**：终端：vi、top、less 等全屏程序旁边不再显示折叠标记、时间和行号；运行这类程序后，上面命令的折叠也不会失效。
+- **修复**：macOS：外部编辑器的选择框可以选中应用了。以前所有应用都是灰的，选了"应用程序"文件夹后打开远程文件会报"Permission denied (os error 13)"。已经这样保存的配置会重新让你选择编辑器。
+
 ## [1.5.10] — 2026-11-20
 
 ### Added
