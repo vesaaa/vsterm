@@ -8,6 +8,42 @@ On each `v*` tag, CI also syncs `README.md`, `README.zh-CN.md`, `CHANGELOG.md`,
 and `LICENSE` to the public `vesaaa/vsterm` main branch, and copies this file’s
 section for that version into the GitHub Release notes.
 
+## [1.5.12] — 2026-12-15
+
+### Added
+- **Terminal font**: Options → Terminal font… lists the fixed-pitch fonts installed on the computer (or takes a font file) and uses the chosen one for the terminal, the suggestion panel and the file list. A font with Nerd Font icons shows the icons of starship, oh-my-zsh and similar prompts; one with CJK glyphs lines Chinese up on two cells. Ligatures are not drawn, and bold and italic use the regular face. The rest of the interface keeps the built-in font.
+- **Files**: the list has a header; click Name, Modified or Size to sort, click again to reverse. Folders stay on top, and the order is remembered.
+- **Connections**: a filter button on the connection list. Untick `127.0.0.1 · ::1` or `0.0.0.0 · ::` to leave out loopback connections and listening sockets; with both off, only connections between real addresses remain.
+
+### Changed
+- **Terminal**: full-screen programs such as vi, less, htop and tmux use the whole width. The empty strip on their left is gone.
+- **Account**: an account that holds lifetime Pro no longer shows the purchase options card.
+- **Terminal**: on a slow connection, a held key (arrows, Backspace, letters) is sent no faster than the server answers, so the cursor stops within a cell or two of letting go instead of running on. Connections that answer within 100 ms are unchanged.
+- **IP database**: packages are built with the newest ip2region data at release time (it was the July copy).
+
+### Fixed
+- **Files**: transfers work on servers running OpenSSH older than 8.5. Downloading a file over 64 KiB failed with "sftp short read … got 65536", and uploading a file over about 256 KiB stayed at 0 B forever.
+- **Menus**: a submenu such as File → Import from Others closes when the pointer moves to another row of the menu.
+- **Command history**: pressing Enter on an empty prompt no longer adds the prompt itself as a command (servers without shell integration).
+- **Command history**: on Alpine and other BusyBox systems, whose prompt is `host:path#` with no user name, commands were saved and suggested with the prompt in front.
+- **Suggestions**: the panel closes when spaces typed after a command leave no matching history entry (`cat` + two spaces no longer keeps showing `cat /opt/…`).
+- **macOS**: Open on a file whose type no application claims (for example `.vm`) did nothing. Text files now open in the default text editor; other files are shown in Finder.
+
+### 中文
+- **新增**：终端字体：“选项 → 终端字体…”列出本机已安装的等宽字体（也可以选字体文件），选中的字体用于终端、命令提示面板和文件列表。带 Nerd Font 图标的字体可以显示 starship、oh-my-zsh 等提示符里的图标；带中文的等宽字体能让中文正好占两格。不支持连字，粗体和斜体按常规体显示。界面其他部分仍用内置字体。
+- **新增**：文件：文件列表新增表头，点击“名称”“修改时间”“大小”即可排序，再点一次反向。文件夹始终在前，排序方式会记住。
+- **新增**：网络连接：连接列表右上角新增过滤按钮。取消勾选 `127.0.0.1 · ::1` 或 `0.0.0.0 · ::` 可以隐藏本机回环连接和监听端口；两项都取消后只显示真实地址之间的连接。
+- **变更**：终端：vi、less、htop、tmux 等全屏程序占满整个宽度，左侧不再留一条空栏。
+- **变更**：账号：已是永久版 Pro 的账号不再显示"开通权益"卡片。
+- **变更**：终端：网络较慢时，按住不放的按键（方向键、退格、字母）不会发得比服务器回应更快，松开后光标在一两格内停下，不再继续跑一段。100 毫秒内有回应的连接不受影响。
+- **变更**：IP 数据库：安装包在发布时取最新的 ip2region 数据打包（此前一直是 7 月的那份）。
+- **修复**：文件：OpenSSH 8.5 之前的服务器可以正常传输了。以前下载超过 64 KiB 的文件会报"sftp short read … got 65536"，上传超过约 256 KiB 的文件会一直停在 0 B。
+- **修复**：菜单：鼠标移到菜单的其他行后，"文件 → 从其他导入"这类二级菜单会收起。
+- **修复**：命令历史：在空提示符上按回车，不再把提示符本身记成一条命令（未启用命令行集成的服务器）。
+- **修复**：命令历史：Alpine 等 BusyBox 系统的提示符是不带用户名的 `主机:路径#`，以前命令会连同提示符一起被记录和提示。
+- **修复**：命令提示：命令后继续输入空格、已没有匹配的历史命令时，提示面板会关闭（输入 `cat` 加两个空格不再一直显示 `cat /opt/…`）。
+- **修复**：macOS：右键"打开"没有关联应用的文件（如 `.vm`）没有反应。现在文本文件用默认文本编辑器打开，其他文件在访达中显示。
+
 ## [1.5.11] — 2026-12-09
 
 ### Added
