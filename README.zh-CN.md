@@ -23,6 +23,11 @@
   官网：<a href="https://www.vsterm.com">https://www.vsterm.com</a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/vesaaa/vsterm/releases/latest">下载</a>（Windows · macOS · Linux） ·
+  <a href="https://apps.apple.com/app/id6844829493?mt=12">Mac App Store</a>
+</p>
+
 - GUI：`egui` + `eframe`（`wgpu`：Windows DX12 / macOS Metal / Linux Vulkan）
 - 终端仿真：`alacritty_terminal`
 - SSH：内置 `russh`（终端、远程命令与 SFTP 复用同一认证会话）
@@ -161,7 +166,7 @@ VsTerm 本地 SSH 功能可完全离线使用。**Personal Cloud**（账号登�
 
 ## 首次运行
 
-从 [Releases](https://github.com/vesaaa/vsterm/releases) 下载对应平台包并解压后运行。首次启动会在用户目录下创建 `~/.vsterm/`（含演示会话树）。
+从 [Releases](https://github.com/vesaaa/vsterm/releases) 下载对应平台包并解压后运行。Mac 用户也可以从 [Mac App Store](https://apps.apple.com/app/id6844829493?mt=12) 安装。首次启动会在用户目录下创建 `~/.vsterm/`（含演示会话树）。
 
 若要从其他终端迁主机列表：菜单 **文件 → 从其他导入**，再选 **WindTerm**（`.wind` / `profiles/`）、**Xshell**（带 `.xsh` 的 `Sessions`）、**FinalShell**（数据目录或 `conn/`）、**MobaXterm**（`MobaXterm.ini` / `.mxtsessions`）、**Tabby**（`config.yaml`）、**OpenSSH**（`~/.ssh/config`）或 **SecureCRT**（带 `.ini` 的 `Sessions`）。只导入 SSH 主机与分组（最多两层文件夹）。密码因对方加密无法导入，首次连接时再输入。私钥**文件路径**会保留公钥登录；Xshell / FinalShell 密钥管理器里的名称无法解析。
 
@@ -181,6 +186,14 @@ macOS 版自 1.5.10 起已通过 Apple 签名和公证，可直接打开。Windo
 2. 打开 DMG，将 **VsTerm** 拖到 **应用程序**（GeoIP 等运行时数据已打进 `.app`，无需再拷 `tools/`）
 
 从 1.5.9 及更早版本升级：因签名证书更换，macOS 会再询问一次钥匙串中已存密码的访问授权。
+
+### Mac App Store
+
+VsTerm 已上架 [Mac App Store](https://apps.apple.com/app/id6844829493?mt=12)（暂未在中国大陆和欧盟区上架），由系统安装和更新。与 DMG 版的区别：
+
+- 没有本机终端——商店版运行在 Apple 沙盒中。其余功能相同。
+- Pro 通过 Apple 一次性购买，官网的折扣码在商店内不适用。
+- 登录 VsTerm 账号后，这份购买可以在你的其他设备上使用。
 
 ### Linux
 

@@ -23,6 +23,11 @@
   <a href="https://www.vsterm.com">https://www.vsterm.com</a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/vesaaa/vsterm/releases/latest">Download</a> (Windows · macOS · Linux) ·
+  <a href="https://apps.apple.com/app/id6844829493?mt=12">Mac App Store</a>
+</p>
+
 - GUI: `egui` + `eframe` (`wgpu`: Windows DX12 / macOS Metal / Linux Vulkan)
 - Terminal: `alacritty_terminal`
 - SSH: built-in `russh` (PTY, remote commands, and SFTP share one authenticated session)
@@ -161,7 +166,7 @@ The excavator is free too.
 
 ## First run
 
-Download a build from [Releases](https://github.com/vesaaa/vsterm/releases), unpack, and run. The first launch creates `~/.vsterm/` (including a demo session tree).
+Download a build from [Releases](https://github.com/vesaaa/vsterm/releases), unpack, and run. On a Mac you can also install from the [Mac App Store](https://apps.apple.com/app/id6844829493?mt=12). The first launch creates `~/.vsterm/` (including a demo session tree).
 
 To bring over a host list: **File → Import from Others**, then **WindTerm** (`.wind` / `profiles/`), **Xshell** (`Sessions` / `.xsh`), **FinalShell** (data dir or `conn/`), **MobaXterm** (`MobaXterm.ini` / `.mxtsessions`), **Tabby** (`config.yaml`), **OpenSSH** (`~/.ssh/config`), or **SecureCRT** (`Sessions` / `.ini`). SSH hosts and groups come across (two folder levels). Encrypted passwords are not copied — you enter them on first connect. A private-key *file path* keeps public-key auth; named keys stored inside Xshell / FinalShell are not resolved.
 
@@ -181,6 +186,14 @@ Or: right-click `VsTerm.exe` → **Properties** → check **Unblock** → OK, th
 2. Open the DMG and drag **VsTerm** into **Applications** (runtime data such as GeoIP is inside the `.app` — no separate `tools/` folder)
 
 Upgrading from 1.5.9 or earlier: macOS asks once more for access to the saved passwords in Keychain, because the signing certificate changed.
+
+### Mac App Store
+
+VsTerm is also on the [Mac App Store](https://apps.apple.com/app/id6844829493?mt=12) (not in mainland China or the EU yet). macOS installs and updates it. Compared with the DMG:
+
+- No local shell — the store edition runs in Apple's sandbox. Everything else is the same.
+- Pro is a one-time purchase through Apple. Discount codes from the website do not apply there.
+- Sign in with your VsTerm account to use that purchase on your other devices.
 
 ### Linux
 
