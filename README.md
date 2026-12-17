@@ -100,6 +100,21 @@ Notes:
 - Some commercial tools split file-transfer UX into a companion app or a separate tab, which is why several cells are `◐` instead of `✅`.
 - Scrollback figures use publicly documented defaults / maxima where available (`-` = not clearly documented). VsTerm grows dynamically: **100,000** lines on Standard, **500,000** on Pro.
 
+### Performance figures
+
+Measured with v1.6.0.
+
+| Scenario | VsTerm |
+|----------|--------|
+| A terminal keeping 100,000 lines of log history | about 16 MiB of memory |
+| 40 server connections, each keeping 40,000 lines of history | about 111 MiB for all the history |
+| `cat` of a 1 GB log | about 106 MiB of memory at the peak; stops within 0.1 s of Ctrl+C |
+| Transferring 600 small files (connection with 30 ms delay) | about 4 seconds, upload or download |
+| Typing while a large file is transferred at 10 Mbit/s | a key shows in about 0.3 seconds; the transfer is as fast as without typing |
+| 1,000 saved servers | under 1 ms per frame, 0% CPU when idle |
+| Resizing a window with 100,000 lines of history | under 1 ms per step |
+| Connection lost during a transfer | reported at once; continues where it stopped after reconnecting |
+
 ### Standard vs Pro
 
 VsTerm runs fully offline for SSH work. **Personal Cloud** (account login, entitlement, and encrypted sync) is optional. **Pro** unlocks after a binding-checked cloud entitlement (e.g. GitHub Star promo or redeem). Every install also gets a **14-day trial** of the local Pro features: the 500,000-line scrollback, the Pro setup tools below, and the Monkey, Golden Buddha, Taishang Laojun, Cloud Bun, and Ops Zombie pets. Cloud sync is not part of the trial.

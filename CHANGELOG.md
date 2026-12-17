@@ -8,6 +8,64 @@ On each `v*` tag, CI also syncs `README.md`, `README.zh-CN.md`, `CHANGELOG.md`,
 and `LICENSE` to the public `vesaaa/vsterm` main branch, and copies this file’s
 section for that version into the GitHub Release notes.
 
+## [1.6.0] — 2026-12-17
+
+A release about speed and memory with many tabs, long output, large folders and many files.
+
+### Added
+- **Files**: interrupted transfers resume. When a lost connection cuts a transfer off, reconnect and download or upload the same file again: it continues where it stopped, and the list marks it "resumed". Downloads also continue after restarting VsTerm, uploads while VsTerm stays open. A file that changed in the meantime is transferred in full. For files of 1 MB and more; the unfinished part of a download stays beside the target as `<name>.vsterm.partial` until it is completed.
+- **Files**: failed and cancelled transfers have a Retry button in the transfer list, and Retry all when there are several. A retry continues where the transfer stopped.
+- **Files**: an upload or download asks before replacing files that are already there: skip them, replace them, or cancel. One question for everything dropped or selected together, however many files. Preferences → General → File transfer sets it to always ask, replace or skip.
+- **Black theme** (Options → Theme): pure black terminal and panels with neutral greys. On dark themes the Linux icon in the server list is now drawn light, so it shows.
+
+### Changed
+- **Files**: files dropped or selected together are transferred together: 600 small files take about 4 seconds, upload or download. The progress bar counts the files, and failed ones are listed first when it ends.
+- **Files**: typing in the terminal stays responsive during a transfer on a slow connection: a key shows in about 0.3 seconds, and the transfer is as fast as before.
+- **Files**: transfers keep going while you look at another tab, another server or the Commands panel, and go to the folder they were started for even after you browse elsewhere.
+- **Files**: a folder with tens of thousands of entries opens and scrolls smoothly, and delete, rename, new folder and new file do not hold up the window on a slow connection.
+- **Terminal**: printing a very large file stays light, and Ctrl+C acts at once: `cat` of a 1 GB log peaks at about 106 MiB of memory and stops within 0.1 seconds.
+- **Terminal**: tabs in the background use very little CPU.
+- **Terminal scrollback**: history takes far less memory. 100,000 log lines take about 16 MiB, and 40 tabs with 40,000 lines each keep their history in about 111 MiB. Resizing a window with a long history is instant. Lines far back in the history keep the width they were printed at when the window is resized; copying still gives the whole line.
+- **Terminal scrollback**: besides the limit per terminal there is a limit for all tabs together. Past it, background tabs with the longest histories lose their oldest lines; the tab you are looking at keeps all of its own. Preferences show the limit next to what is in use.
+- **Servers**: the list stays smooth with a thousand servers, also while searching.
+- **Monitor**: a host that stops answering no longer holds the monitor up.
+- **Settings**: a crash or power cut in the middle of saving cannot leave a half-written settings file.
+
+### Fixed
+- **Cloud sync**: when two devices synced at the same moment, the changes of one of them could be lost. Both are now kept.
+- **Cloud sync** (Windows): when the data folder is inside a cloud drive such as OneDrive and that program is not running, sync says so and names the file it could not read.
+- **Files**: when the connection dropped during a transfer, the transfer could look stuck for a long time. It now ends at once and says the connection was lost.
+- **Terminal**: once a terminal reached its line limit, command blocks and line times could drift away from their lines.
+- **Files**: uploaded files were created executable (`rwxr-xr-x`). An upload from macOS or Linux now keeps the local file's permissions; from Windows, and for files and folders created in the Files panel, the server's default applies. A file that already exists on the server keeps its permissions, as before.
+- **Files**: downloading an entry that is a symbolic link did nothing and was reported as complete. The file or folder it points to is now downloaded.
+- **macOS**: in German and French the last line of the password and host-key dialogs did not fit the dialog.
+
+### 中文
+这一版主要改进多标签页、大量输出、大目录和大量文件时的速度与内存占用。
+
+- **新增**：文件：断点续传。连接中断打断的传输，重连后再下载或上传同一个文件，会从断点继续，传输列表里标注“续传”。下载在重启 VsTerm 后仍可续传，上传在 VsTerm 不退出时可续传。中途改动过的文件会完整重传。对 1 MB 以上的文件生效；下载未完成的部分保存在目标旁边的 `<文件名>.vsterm.partial`，完成后消失。
+- **新增**：文件：传输列表里失败或取消的传输带“重试”按钮，有多个时还有“全部重试”。重试会从断点继续。
+- **新增**：文件：上传或下载碰到同名文件会先问：跳过已有的、覆盖，或取消。一次拖入或选中的全部文件只问一次，几百个也一样。偏好设置 → 通用 → 文件传输里可以设为总是询问、覆盖或跳过。
+- **新增**：纯黑主题（选项 → 主题）：终端和面板都是纯黑，配中性灰。深色主题下服务器列表里的 Linux 图标改用浅色线条，能看清了。
+- **变更**：文件：一起拖入或选中的多个文件一起传输。传输 600 个小文件，约 4 秒完成，上传下载都一样。进度条显示已完成的文件数，结束时失败的文件排在最前。
+- **变更**：文件：在较慢的连接上传输文件时，终端打字不再卡顿，按键约 0.3 秒回显，传输速度不变。
+- **变更**：文件：切换到其他标签页、其他服务器或“命令”面板时，传输继续进行；之后再浏览到别的目录，文件仍然传到开始时的那个目录。
+- **变更**：文件：有几万个条目的目录可以流畅打开和滚动；删除、重命名、新建文件夹和新建文件在慢连接上不再卡住窗口。
+- **变更**：终端：输出特别大的文件时内存占用很低，Ctrl+C 立即生效：`cat` 一个 1 GB 的日志，内存峰值约 106 MiB，按下 Ctrl+C 后 0.1 秒内停止。
+- **变更**：终端：后台标签页几乎不占 CPU。
+- **变更**：终端回滚缓冲：历史记录占用的内存大幅减少。10 万行日志约占 16 MiB；40 个标签页各 4 万行，历史共约 111 MiB。历史很长时调整窗口大小也不卡顿。很早以前的行在窗口大小改变后保持输出时的宽度；复制仍能得到整行。
+- **变更**：终端回滚缓冲：除了每个终端的上限，新增所有标签页的合计上限。超出时先丢弃后台标签页里最长历史中最早的行，正在看的标签页不受影响。设置里会显示上限和当前占用。
+- **变更**：服务器：有上千台服务器时列表依然流畅，搜索时也一样。
+- **变更**：监控：服务器不再回应时，监控不会被它拖住。
+- **变更**：设置：保存途中崩溃或断电不会留下写了一半的配置文件。
+- **修复**：云同步：两台设备同时同步时，其中一台的改动可能丢失。现在两边的改动都会保留。
+- **修复**：云同步（Windows）：数据目录放在 OneDrive 等网盘里、而网盘没在运行时，同步会说明原因，并指出读不出来的是哪个文件。
+- **修复**：文件：传输途中连接断开时，进度可能长时间停在原处。现在立即结束并提示连接已断开。
+- **修复**：终端：终端达到行数上限后，命令块和行时间可能与对应的行错位。
+- **修复**：文件：上传的文件以前都会带上可执行权限（`rwxr-xr-x`）。现在从 macOS 或 Linux 上传会保留本地文件的权限；从 Windows 上传，以及在文件面板里新建的文件和文件夹，使用服务器的默认权限。服务器上已存在的文件仍保持原有权限。
+- **修复**：文件：下载符号链接时什么也没下载，却显示完成。现在会下载它指向的文件或文件夹。
+- **修复**：macOS：德语和法语界面下，密码框和主机密钥确认框的最后一行显示不全。
+
 ## [1.5.12] — 2026-12-15
 
 ### Added
