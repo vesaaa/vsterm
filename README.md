@@ -35,6 +35,18 @@
 
 ## Highlights
 
+### Fast under heavy use
+
+Measured with v1.6.0; the full table is under [Performance figures](#performance-figures).
+
+- **Hundreds of small files in seconds**: 600 small files upload or download in about 4 seconds on a connection with 30 ms delay. A project folder or a pile of config files is across before you look away.
+- **Long history, little memory**: a terminal keeping 100,000 lines of log needs about 16 MiB for them, and 40 connections with 40,000 lines each need about 111 MiB together. Dozens of servers can stay open all day.
+- **A huge log does not freeze the terminal**: `cat` a 1 GB log and memory peaks at about 106 MiB; Ctrl+C stops it within 0.1 seconds.
+- **Type while files transfer**: during a large transfer at 10 Mbit/s a key still shows in about 0.3 seconds, and the transfer loses no speed.
+- **A thousand servers stay smooth**: with 1,000 saved servers the list draws in under 1 ms a frame, also while searching, and an idle window uses no CPU.
+- **One-click container upgrades**: the Containers tab checks the registry for newer images on the SSH host, lets you pick the version, and recreates the container with the same settings and all its data. The old container is kept until the new one runs healthy, and comes back by itself if it does not. Compose services are upgraded the same way.
+- **Small native app**: the download is 22 to 31 MB depending on the platform. No Electron, no Java runtime.
+
 ### What stands out in v1.3
 
 - **Terminal + files stay in one flow**: shell tabs, bottom SFTP pane, sudo/elevated SFTP, and ZMODEM transfers are integrated into the same SSH workflow.
