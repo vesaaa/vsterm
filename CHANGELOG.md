@@ -8,6 +8,34 @@ On each `v*` tag, CI also syncs `README.md`, `README.zh-CN.md`, `CHANGELOG.md`,
 and `LICENSE` to the public `vesaaa/vsterm` main branch, and copies this file’s
 section for that version into the GitHub Release notes.
 
+## [1.6.1] — 2026-12-18
+
+### Fixed
+- **Files**: after `sudo -i` or `su` in the terminal, the Files tab could stay on "Listing remote directory…" until VsTerm was restarted; reconnecting did not help. Listings now finish, and after a reconnect the folder is listed again.
+- **Files**: "Sync terminal path to file browser" works on many more servers: through a jump host or a proxy, with login shells other than bash, zsh and fish, on servers that record sessions or audit commands, on CentOS / RHEL 7, and on BusyBox systems such as Alpine and routers. On these it did nothing, or after `sudo -i` or `su` opened the login user's folder, such as `/root`.
+- **Terminal**: servers reached through a jump host, a proxy or a tunnel on 127.0.0.1 get command blocks, the current folder and the Files panel following `sudo -i`, like servers connected directly.
+- **Terminal**: on RHEL 9, Rocky 9, Debian and similar systems, files created in the terminal were readable by their owner only (umask 077). The terminal now has the same umask as any other SSH login.
+- **Terminal**: on servers that make `PROMPT_COMMAND` read-only, a login no longer prints "PROMPT_COMMAND: readonly variable".
+- **Files**: when the terminal is a root shell that the login user may not look into, the sync says to turn on sudo in the Files panel first, and does not open another folder.
+- **Files**: the folder tree shows the folders above the current one after going straight to a deep folder, after switching user and after reconnecting.
+- **Terminal**: a typed `*` shows at once. It appeared only with the next key, and a command ending in `*` was missing it in the history.
+- **History**: the command history of earlier sessions lists every command, including simple ones such as `cd`, `ls` and `rm`. Suggestions while typing still leave these out.
+- **External editor**: the editor chosen for "Open with editor" is kept when VsTerm is updated. On macOS it was lost with every update, and on Windows and Linux when the new version went into another folder. It is now stored in your user folder. On macOS, choose it once more after this update.
+- **macOS**: the profile folder can no longer be placed inside the app, where an update would remove it.
+
+### 中文
+- **修复**：文件：在终端里 `sudo -i` 或 `su` 之后，文件面板可能一直停在“正在列出远端目录…”，重新连接也没用，只能重启 VsTerm。现在列目录总会结束，重连后会重新列出当前目录。
+- **修复**：文件：“将终端路径同步到文件区”在更多服务器上可用：经跳板机或代理连接的、登录 shell 不是 bash / zsh / fish 的、开了会话录屏或命令审计的、CentOS / RHEL 7，以及 Alpine、路由器这类 BusyBox 系统。此前在这些服务器上点了没反应，或者 `sudo -i`、`su` 之后跳到登录用户的目录（如 `/root`）。
+- **修复**：终端：经跳板机、代理或 127.0.0.1 隧道连接的服务器，也有命令块、当前目录，文件面板也会跟随 `sudo -i`，与直连的服务器一样。
+- **修复**：终端：在 RHEL 9、Rocky 9、Debian 等系统上，终端里新建的文件只有属主可读（umask 077）。现在终端的 umask 与普通 SSH 登录一致。
+- **修复**：终端：服务器把 `PROMPT_COMMAND` 设为只读时，登录不再打印“PROMPT_COMMAND: readonly variable”。
+- **修复**：文件：终端是 root 的 shell 而登录用户无权读取它的目录时，同步会提示先在文件面板点 sudo，不再跳到别的目录。
+- **修复**：文件：直接跳到深层目录、切换用户或重连之后，目录树会显示当前目录的各级上级目录。
+- **修复**：终端：输入的 `*` 立即显示。此前要等下一次按键才出现，以 `*` 结尾的命令进历史时也会少掉它。
+- **修复**：历史：以往会话的命令历史会列出全部命令，包括 `cd`、`ls`、`rm` 这类简单命令。输入时的候选仍然不出现它们。
+- **修复**：外部编辑器：“使用编辑器打开”所选的编辑器，更新 VsTerm 后不再丢失。此前 macOS 上每次更新都会丢，Windows 和 Linux 上把新版本解压到另一个目录时也会丢。现在保存在用户目录里。macOS 用户更新到这一版后需要再选一次。
+- **修复**：macOS：配置文件目录不能再选在应用程序内部，那里的内容更新时会被删除。
+
 ## [1.6.0] — 2026-12-17
 
 A release about speed and memory with many tabs, long output, large folders and many files.
