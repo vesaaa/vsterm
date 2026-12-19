@@ -25,7 +25,12 @@
 
 <p align="center">
   <a href="https://github.com/vesaaa/vsterm/releases/latest">下载</a>（Windows · macOS · Linux） ·
-  <a href="https://apps.apple.com/app/id6844829493?mt=12">Mac App Store</a>
+  <a href="https://apps.apple.com/app/id6844829493?mt=12">Mac App Store</a> ·
+  <a href="https://apps.apple.com/app/id6844829493">iPhone / iPad</a>
+</p>
+
+<p align="center">
+  <sub>App Store 版（Mac、iPhone、iPad）不支持中国大陆区和欧盟区的 Apple 账户。</sub>
 </p>
 
 - GUI：`egui` + `eframe`（`wgpu`：Windows DX12 / macOS Metal / Linux Vulkan）
@@ -193,7 +198,7 @@ VsTerm 本地 SSH 功能可完全离线使用。**Personal Cloud**（账号登�
 
 ## 首次运行
 
-从 [Releases](https://github.com/vesaaa/vsterm/releases) 下载对应平台包并解压后运行。Mac 用户也可以从 [Mac App Store](https://apps.apple.com/app/id6844829493?mt=12) 安装。首次启动会在用户目录下创建 `~/.vsterm/`（含演示会话树）。
+从 [Releases](https://github.com/vesaaa/vsterm/releases) 下载对应平台包并解压后运行。Mac 用户也可以从 [Mac App Store](https://apps.apple.com/app/id6844829493?mt=12) 安装；iPhone / iPad 版见[下文](#iphone-和-ipad)。首次启动会在用户目录下创建 `~/.vsterm/`（含演示会话树）。
 
 若要从其他终端迁主机列表：菜单 **文件 → 从其他导入**，再选 **WindTerm**（`.wind` / `profiles/`）、**Xshell**（带 `.xsh` 的 `Sessions`）、**FinalShell**（数据目录或 `conn/`）、**MobaXterm**（`MobaXterm.ini` / `.mxtsessions`）、**Tabby**（`config.yaml`）、**OpenSSH**（`~/.ssh/config`）或 **SecureCRT**（带 `.ini` 的 `Sessions`）。只导入 SSH 主机与分组（最多两层文件夹）。密码因对方加密无法导入，首次连接时再输入。私钥**文件路径**会保留公钥登录；Xshell / FinalShell 密钥管理器里的名称无法解析。
 
@@ -216,11 +221,27 @@ macOS 版自 1.5.10 起已通过 Apple 签名和公证，可直接打开。Windo
 
 ### Mac App Store
 
-VsTerm 已上架 [Mac App Store](https://apps.apple.com/app/id6844829493?mt=12)（暂未在中国大陆和欧盟区上架），由系统安装和更新。与 DMG 版的区别：
+VsTerm 已上架 [Mac App Store](https://apps.apple.com/app/id6844829493?mt=12)（不支持中国大陆区和欧盟区的 Apple 账户），由系统安装和更新。与 DMG 版的区别：
 
 - 没有本机终端——商店版运行在 Apple 沙盒中。其余功能相同。
 - Pro 通过 Apple 一次性购买，官网的折扣码在商店内不适用。
 - 登录 VsTerm 账号后，这份购买可以在你的其他设备上使用。
+
+### iPhone 和 iPad
+
+VsTerm 的 iPhone / iPad 版已上架 [App Store](https://apps.apple.com/app/id6844829493)（需要 iOS / iPadOS 17 或更高版本），原生 App，与桌面端共用同一套 SSH 内核。
+
+> [!NOTE]
+> **中国大陆区**和**欧盟各国区**的 Apple 账户在 App Store 里下载不到 VsTerm，打开上面的链接会提示“在你所在的国家或地区不可用”。需要使用其他地区的 Apple 账户安装。
+
+- 为手机设计的终端：带 Esc、Ctrl、Tab 和方向键的按键栏，键盘上方有命令提示。
+- CPU、内存、磁盘、网络实时状态；进程；网络连接。
+- Docker / Podman 容器：启动、停止、重启、日志、一键升级。
+- 文件：浏览、预览、编辑、上传和下载。
+- 支持跳板机和 SOCKS5 / HTTP 代理。
+- 免费。Pro 通过 Apple 一次性购买，开启与电脑端 VsTerm 的云同步；用同一 Apple 账户在 Mac App Store 版买过的 Pro，这里也能用。
+
+详情：<https://www.vsterm.com/ios.html>
 
 ### Linux
 

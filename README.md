@@ -25,7 +25,12 @@
 
 <p align="center">
   <a href="https://github.com/vesaaa/vsterm/releases/latest">Download</a> (Windows · macOS · Linux) ·
-  <a href="https://apps.apple.com/app/id6844829493?mt=12">Mac App Store</a>
+  <a href="https://apps.apple.com/app/id6844829493?mt=12">Mac App Store</a> ·
+  <a href="https://apps.apple.com/app/id6844829493">iPhone &amp; iPad</a>
+</p>
+
+<p align="center">
+  <sub>The App Store editions (Mac, iPhone, iPad) are not available to Apple Accounts of mainland China or the EU.</sub>
 </p>
 
 - GUI: `egui` + `eframe` (`wgpu`: Windows DX12 / macOS Metal / Linux Vulkan)
@@ -193,7 +198,7 @@ The excavator is free too.
 
 ## First run
 
-Download a build from [Releases](https://github.com/vesaaa/vsterm/releases), unpack, and run. On a Mac you can also install from the [Mac App Store](https://apps.apple.com/app/id6844829493?mt=12). The first launch creates `~/.vsterm/` (including a demo session tree).
+Download a build from [Releases](https://github.com/vesaaa/vsterm/releases), unpack, and run. On a Mac you can also install from the [Mac App Store](https://apps.apple.com/app/id6844829493?mt=12); for iPhone and iPad see [below](#iphone-and-ipad). The first launch creates `~/.vsterm/` (including a demo session tree).
 
 To bring over a host list: **File → Import from Others**, then **WindTerm** (`.wind` / `profiles/`), **Xshell** (`Sessions` / `.xsh`), **FinalShell** (data dir or `conn/`), **MobaXterm** (`MobaXterm.ini` / `.mxtsessions`), **Tabby** (`config.yaml`), **OpenSSH** (`~/.ssh/config`), or **SecureCRT** (`Sessions` / `.ini`). SSH hosts and groups come across (two folder levels). Encrypted passwords are not copied — you enter them on first connect. A private-key *file path* keeps public-key auth; named keys stored inside Xshell / FinalShell are not resolved.
 
@@ -216,11 +221,27 @@ Upgrading from 1.5.9 or earlier: macOS asks once more for access to the saved pa
 
 ### Mac App Store
 
-VsTerm is also on the [Mac App Store](https://apps.apple.com/app/id6844829493?mt=12) (not in mainland China or the EU yet). macOS installs and updates it. Compared with the DMG:
+VsTerm is also on the [Mac App Store](https://apps.apple.com/app/id6844829493?mt=12) (not available to Apple Accounts of mainland China or the EU). macOS installs and updates it. Compared with the DMG:
 
 - No local shell — the store edition runs in Apple's sandbox. Everything else is the same.
 - Pro is a one-time purchase through Apple. Discount codes from the website do not apply there.
 - Sign in with your VsTerm account to use that purchase on your other devices.
+
+### iPhone and iPad
+
+VsTerm for iPhone and iPad is on the [App Store](https://apps.apple.com/app/id6844829493) (iOS / iPadOS 17 or later): a native app on the same SSH core as the desktop.
+
+> [!NOTE]
+> The App Store does not offer VsTerm to Apple Accounts of **mainland China** or of **EU countries**. With such an account the link above shows "not available in your country or region". An Apple Account of another region is needed to install it.
+
+- A terminal made for the phone: a key bar with Esc, Ctrl, Tab and arrows, and command suggestions above the keyboard.
+- Live CPU, memory, disk and network; processes; network connections.
+- Docker / Podman containers: start, stop, restart, logs, one-tap upgrade.
+- Files: browse, preview, edit, upload and download.
+- Jump hosts and SOCKS5 / HTTP proxies.
+- Free. Pro is a one-time purchase through Apple that adds cloud sync with VsTerm on your computers; Pro bought in the Mac App Store edition with the same Apple Account works here too.
+
+More: <https://www.vsterm.com/ios.html>
 
 ### Linux
 
