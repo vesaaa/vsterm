@@ -8,6 +8,24 @@ On each `v*` tag, CI also syncs `README.md`, `README.zh-CN.md`, `CHANGELOG.md`,
 and `LICENSE` to the public `vesaaa/vsterm` main branch, and copies this file’s
 section for that version into the GitHub Release notes.
 
+## [1.6.2] — 2026-12-21
+
+### Added
+- **Command suggestions**: while you type, the popup also offers the next word of common commands, level by level (`docker comp` → `docker compose` → `docker compose up -d`). Words worth a second look before Enter, such as `reboot` and `rm`, are shown in the warning colour. On by default; Preferences → General → Command suggestions turns it off.
+
+### Changed
+- **Account**: in "My devices", an iPhone or iPad has an icon of its own, and the list shows every device together with the account's own device limit.
+
+### Fixed
+- **History**: commands are kept without the prompt on servers whose prompt has an uncommon form, such as `web01:~ me$`, `[web01 ~]$`, `web01>` or oh-my-zsh's arrow. The host name and prompt were kept in front of the command there. An entry kept that way goes when the command is run again.
+- **History**: a command that prints at once, such as `echo` or `pwd`, is kept as typed. Its last line of output could be kept in its place.
+
+### 中文
+- **新增**：命令联想：输入时，候选列表还会提示常用命令的下一个词，一级一级往下补（`docker comp` → `docker compose` → `docker compose up -d`）。`reboot`、`rm` 这类回车前值得多看一眼的词用警告色显示。默认开启，可在 偏好设置 → 常规 → 命令联想 里关闭。
+- **改进**：账号：“我的设备”里 iPhone 和 iPad 有各自的图标，列表显示全部设备和这个账号自己的设备上限。
+- **修复**：历史：提示符形式不常见的服务器（如 `web01:~ me$`、`[web01 ~]$`、`web01>`、oh-my-zsh 的箭头），历史命令不再带提示符。此前主机名和提示符会一起记在命令前面。已经这样记下的条目，在该命令再次执行时自动去掉。
+- **修复**：历史：`echo`、`pwd` 这类立即输出的命令，按输入的内容记录。此前可能记成它输出的最后一行。
+
 ## [1.6.1] — 2026-12-18
 
 ### Fixed
