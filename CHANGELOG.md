@@ -8,6 +8,78 @@ On each `v*` tag, CI also syncs `README.md`, `README.zh-CN.md`, `CHANGELOG.md`,
 and `LICENSE` to the public `vesaaa/vsterm` main branch, and copies this file’s
 section for that version into the GitHub Release notes.
 
+## [1.7.0] — 2026-12-24
+
+### Added
+- **AI access**: Claude Code, Codex and other AI tools that speak MCP can work on your servers through VsTerm: look at status, processes, containers and connections, run commands, read files, upload and download. Switch it on in Options → Preferences → AI access, copy the setup line for your tool, and choose what it may do, for all servers at once, for a folder or for a single server:
+  - **Off** (default): the AI does not see the server.
+  - **Ask me**: every command and file is confirmed in VsTerm, which opens by itself when needed.
+  - **Direct**: the AI acts without asking, and VsTerm need not be open. It has all the rights of the server's login user.
+- **AI access**: right-click a folder or server in the list and pick "AI access", or set it in the server's edit dialog; the smaller scope wins. "Direct" is for the servers that are there when you choose it: servers added or changed later still ask until you include them. All of it can be lowered in one step.
+- **AI access**: saved passwords and private keys are never given to the AI, every operation is on record, and "Stop all" ends what is running. Command output and file contents go to the AI service you use.
+- **AI access**: when a server's password is not saved, or it was never connected to, VsTerm comes to the front and asks you to log in or to check the host key; the AI goes on by itself after that.
+- **Command line**: `vsterm-cli` in the Windows and Linux packages runs a command on a saved server, or moves a file, from any shell or script, under the same settings. On macOS it is `/Applications/VsTerm.app/Contents/MacOS/VsTerm --cli`.
+- **Files**: a star in front of the path saves remote folders. Click it for the list, add the folder you are in, and click a path to go there. A path belongs to its server or to all servers, and goes along with cloud sync.
+- **Open windows**: right-click a tab to reconnect, open another window to the same server, rename the window, disconnect or close it. Double-clicking the current tab opens another window too. Drag tabs to put them in order.
+- **Open windows**: a tab whose connection is down shows a reconnect icon; click it, double-click the current tab, or press Enter in its terminal to reconnect.
+- **Passwords**: password and passphrase fields have an eye that shows what was typed, in the login window, server settings, credentials, proxies, the master password and the rest. It closes again with the window.
+
+### Changed
+- **Login**: the login shows each step as it happens: jump host or proxy, port, host key, password or private key, terminal. The login effects and the desk pet's throw play along this line. Reconnecting shows it in the tab.
+- **Login**: a login that fails shows the step it stopped at, the reason and what to do, and lets you try again, or use a private key where the server takes no passwords.
+- **Open windows**: a line in the server's colour runs around the current tab and joins it with the terminal. Every server has a colour, its tag colour or one VsTerm picks, and all its windows share it.
+- **Servers**: "Stand out" offers two looks, Band and Tint, and no longer needs a tag colour. Changes show at once in windows that are open.
+- **Open windows**: closing the current tab shows the one next to it.
+- **Containers**: an upgrade runs on the server itself. It is finished even when the connection drops or VsTerm is closed, and its progress is there after reconnecting.
+
+### Fixed
+- **Servers**: a server keeps its place in the list after it is edited and saved.
+- **Quick connect**: a quick connection that dropped can be reconnected in its tab.
+- **Open windows**: a double click on a tab's close button closes one window, not two.
+- **Login**: a private key with a passphrase waits until the passphrase is typed in full before it logs in.
+- **Monitor**: the process list is complete on every refresh on Debian and Ubuntu servers; processes could be missing for a moment.
+- **Files**: a remote file being edited is always saved back to its own server, also when several servers share an address (other port, or behind different jump hosts).
+- **Files**: files with long Chinese or other non-English names open normally.
+- **Files**: a downloaded folder stays inside the folder you chose, and named pipes and devices in it no longer hold up the download.
+- **Cloud sync**: the first sync on another computer keeps the saved passwords of both. When both have passwords of their own, VsTerm asks for the master password to merge them.
+- **Cloud sync**: what you change while a sync is running is kept, and servers of the same name added on two computers are both kept.
+- **Login**: `known_hosts` entries with hashed host names are recognized, revoked keys are refused, and new entries always go on a line of their own.
+- **Login**: with a proxy or a jump host, the login window no longer contacts the server directly.
+- **Software sources**: when a switch cannot be finished, the previous sources stay in place.
+
+### 中文
+- **新增**：AI 接入：Claude Code、Codex 等支持 MCP 的 AI 工具，可以通过 VsTerm 操作你的服务器：查看状态、进程、容器和网络连接，执行命令，读文件，上传和下载。在 选项 → 偏好设置 → AI 接入 里打开，复制对应工具的接入命令，再选择 AI 能做什么，可以对所有服务器统一设置，也可以按分组或单台设置：
+  - **不允许**（默认）：AI 看不到这台服务器。
+  - **需要确认**：命令和文件操作逐条在 VsTerm 里确认，VsTerm 没开会自动打开。
+  - **AI 直接执行**：不再询问，也不需要打开 VsTerm。AI 拥有该服务器登录用户的全部权限。
+- **新增**：AI 接入：在左侧列表右键分组或服务器，选“AI 权限”，也可以在服务器的编辑窗口里设置；范围小的优先。“AI 直接执行”只对选择时已有的服务器生效，之后新加或改动过的仍需要确认，直到你一并放开。需要时可以一步统一调低。
+- **新增**：AI 接入：保存的密码和私钥不会给 AI，每次操作都有记录，可以一键全部停止。命令输出和文件内容会发送给你所用的 AI 服务。
+- **新增**：AI 接入：服务器没有保存密码，或从没连接过时，VsTerm 会弹到前面让你登录或核对主机密钥，之后 AI 自动继续。
+- **新增**：命令行：Windows 和 Linux 安装包里的 `vsterm-cli`，可以在任意终端或脚本里对已保存的服务器执行命令、传文件，遵守同样的设置。macOS 上是 `/Applications/VsTerm.app/Contents/MacOS/VsTerm --cli`。
+- **新增**：文件：路径前面的星形图标可以收藏远端目录。点它弹出列表，收藏当前目录，或点一条路径直接跳转。收藏可以只属于这台服务器，也可以用于所有服务器，并随云同步。
+- **新增**：窗口标签：右键可以重新连接、对同一台服务器再开一个窗口、重命名、断开和关闭；双击当前标签也可以再开一个窗口；拖动标签可以排序。
+- **新增**：窗口标签：连接断开的标签显示重连图标，点它、双击当前标签，或在终端里按回车，都可以重连。
+- **新增**：密码：密码和私钥口令输入框带小眼睛，点一下可以看到输入的内容，登录窗口、服务器配置、凭证库、代理、主密码等处都有；窗口关闭后恢复隐藏。
+- **改进**：登录：连接过程逐步显示：跳板机或代理、端口、指纹、密码或私钥、打开终端。登录特效和桌面宠物的法宝都沿着这条线演出。重新连接时直接显示在标签里。
+- **改进**：登录：失败时显示停在哪一步、原因和解决办法，可以直接重试；服务器不允许密码登录时可以改用私钥。
+- **改进**：窗口标签：当前标签有一圈服务器颜色的细线，和终端连成一体。每台服务器都有自己的颜色（标签颜色，没设就自动分配），它的所有窗口颜色相同。
+- **改进**：服务器：“醒目提示”可选“色带”或“渐变”，不再需要先选标签颜色；修改后，已打开的窗口立即生效。
+- **改进**：窗口标签：关闭当前标签后，切换到相邻的标签。
+- **改进**：容器：升级在服务器上执行，断线或关掉 VsTerm 也会做完，重新连接后能接着看进度。
+- **修复**：服务器：编辑并保存后，服务器在列表里保持原来的位置。
+- **修复**：快速连接：断开后可以在原标签里重新连接。
+- **修复**：窗口标签：双击关闭按钮只关一个窗口，不会连带关掉下一个。
+- **修复**：登录：带口令的私钥，等口令输入完整后才登录。
+- **修复**：监控：Debian、Ubuntu 服务器上，进程列表每次刷新都完整，此前偶尔会少几个进程。
+- **修复**：文件：编辑的远程文件始终保存回原来的服务器，几台服务器地址相同（端口不同，或在不同跳板机后面）时也一样。
+- **修复**：文件：名字很长的中文文件可以正常打开。
+- **修复**：文件：下载的文件夹只写在你选的位置里；其中有管道或设备文件时，下载不再卡住。
+- **修复**：云同步：另一台电脑第一次同步时，两边保存的密码都会保留；两边都有密码时，会请你输入主密码来合并。
+- **修复**：云同步：同步过程中做的修改会保留；两台电脑各加一个同名服务器，两个都会保留。
+- **修复**：登录：能识别 `known_hosts` 里加密过主机名的记录，已吊销的密钥会拒绝登录，新记录始终单独一行。
+- **修复**：登录：使用代理或跳板机时，登录窗口不再直接连接目标服务器。
+- **修复**：软件源：切换没有完成时，保留原来的软件源。
+
 ## [1.6.2] — 2026-12-21
 
 ### Added

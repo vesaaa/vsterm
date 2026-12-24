@@ -57,6 +57,7 @@ Measured with v1.6.0; the full table is under [Performance figures](#performance
 - **Terminal + files stay in one flow**: shell tabs, bottom SFTP pane, sudo/elevated SFTP, and ZMODEM transfers are integrated into the same SSH workflow.
 - **Quick Insert, from the terminal itself**: right-click the session and choose **Quick Insert**. It types a GUID (with or without hyphens), Unix seconds or milliseconds, an ISO 8601 timestamp, today's date (`YYYY-MM-DD`), or an 8-character random string (digits, letters, mixed, or hex) onto the command line.
 - **Jump hosts, certificates and find**: reach a server through a saved jump host (like `ssh -J`), log in with OpenSSH certificates, and search the screen and the whole scrollback with ⌘F / Ctrl+Shift+F.
+- **Saved paths**: the star in front of the path keeps the folders you use often, for one server or for all of them. One click goes there.
 - **New files from the SFTP pane**: right-click the empty area of the file list and choose **New file**. `.sh` starts with `#!/bin/sh` or `#!/bin/bash`; `.json`, `.config`, `.yaml`, and `.txt` start empty. The file is written to the host immediately, and the name is selected so you can rename it in place.
 - **Desk pets**: Monkey, Golden Buddha, Taishang Laojun, Cloud Bun, and Ops Zombie are Pro (14-day trial). Dog, qi fighter, jade loong, and the excavator are free. Pictures below.
 - **Ops panels are first-class, not side utilities**: routes, connections, path trace, IP quality, system info, and live host metrics are built into the app.
@@ -65,6 +66,7 @@ Measured with v1.6.0; the full table is under [Performance figures](#performance
 - **Java diagnostics, containers included**: for a JVM on the host or in a Docker / Podman container, see heap and GC live, find the thread burning CPU and its stack, spot deadlocks, take a class histogram or a heap dump to download, or start Arthas in one click — even on servers without internet.
 - **Disk analysis and management**: find what fills a disk (directories, large files, deleted files still held open) and clean it up safely; see disks, partitions, LVM and SMART health, initialise new disks, grow after a cloud resize, test disk speed, manage swap, check fstab, and mount NFS / SMB / object storage or connect iSCSI.
 - **Security audit**: a read-only check for intrusion signs, risky SSH settings and brute-force attempts, accounts, exposed databases, the firewall, pending security updates and file permissions, each with its fix command; one-click fixes (Pro) roll back on their own unless kept.
+- **Your AI tools can work on your servers, as far as you let them**: Claude Code, Codex and other MCP tools can look at a server's status, run commands and move files through VsTerm. Every server is off until you open it (all at once, by folder or one by one), either with a confirmation for each command or for the AI to act by itself. Passwords and keys never reach the AI, and everything it did is on record. See [AI access](#ai-access).
 - **Progress is visible**: both **SFTP** and **ZMODEM (`rz` / `sz`)** transfers expose progress / queue state instead of disappearing into a blocking dialog or a blind background task.
 - **Topology and line-quality tooling is richer than a plain terminal**: router-aware topology (OpenWrt, Asuswrt-Merlin, Linux) with proxy / VPN links, DHCP clients and policy routes, per-hop geo/ASN enrichment, fraud / datacenter / blacklist checks, and connection charts are available without leaving the session.
 - **Native desktop app**: no Electron; Rust + `wgpu`, with software-render fallback for VM / RDP-style environments.
@@ -249,6 +251,26 @@ More: <https://www.vsterm.com/ios.html>
 chmod +x VsTerm
 ./VsTerm
 ```
+
+## AI access
+
+VsTerm can lend saved servers to an AI tool on the same computer (Windows, macOS from the website, Linux; not the Mac App Store edition).
+
+1. Options → Preferences → **AI access**: switch it on.
+2. Copy the setup line for your tool (Claude Code, Codex, or JSON for others) and restart the tool.
+3. Choose what the AI may do on all servers:
+   - **Off** (default): the AI does not see the server.
+   - **Ask me**: status, processes, containers and connections are read directly; each command and file is confirmed in VsTerm, which opens by itself when needed.
+   - **Direct**: the AI acts without asking, and VsTerm need not be open. It has all the rights of the server's login user; with a root login that is the whole server.
+4. For exceptions, right-click a folder or a server in the list and pick **AI access**, or use the server's edit dialog. The smaller scope wins: a server's own setting, then its folder's, then the one for all servers. The settings page lists every exception.
+
+Good to know:
+
+- Command output and file contents go to the AI service you use.
+- "Direct" is for the servers that are there when you choose it. A server that is added, moved in or given another address later asks first, until you include it on the settings page.
+- Files on this computer outside the folder the AI works in are always confirmed.
+- When a server's password is not saved, or it was never connected to from this computer, VsTerm comes to the front and asks you to log in or to check its host key. What you type stays in VsTerm, and the connection is kept until it has been idle for 5 minutes. For work while you are away, save the password and connect once first.
+- Without an AI tool: `vsterm-cli run <server> -- <command>`; `vsterm-cli --help` lists the rest. On macOS it is `/Applications/VsTerm.app/Contents/MacOS/VsTerm --cli`.
 
 ## Font licenses
 
