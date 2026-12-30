@@ -8,6 +8,32 @@ On each `v*` tag, CI also syncs `README.md`, `README.zh-CN.md`, `CHANGELOG.md`,
 and `LICENSE` to the public `vesaaa/vsterm` main branch, and copies this file’s
 section for that version into the GitHub Release notes.
 
+## [1.7.1] — 2026-12-30
+
+### Added
+- **Theme**: Navy, the look of the iPhone app, in Options → Theme. New installations start with it; a theme you have saved stays.
+
+### Changed
+- **Icons**: folders and files have icons in the colours of the theme, in the server list and in Files. Files are told apart by type: text, code, archives, pictures, video and audio, PDF.
+- **Themes**: charts and tags are lighter and calmer on all dark themes.
+
+### Fixed
+- **Terminal**: `rz` and `sz` wait as long as the file dialog is open.
+- **Terminal**: a cancelled `sz` stops at once, also in the middle of a file, and leaves no garbage in the terminal.
+- **Terminal**: files uploaded with `rz` keep their date and permissions, and file names in any script arrive as they are.
+- **IP quality**: no more "PREMIUM FIELD" text; missing fields are filled from other sources where possible, or show "—".
+- **IP quality**: a proxy type found by one source is no longer missed when another has none to show.
+
+### 中文
+- **新增**：主题：新增“深蓝”，与 iPhone 版外观一致，在 选项 → 主题 里选择。新安装默认使用深蓝，已保存的主题不变。
+- **改进**：图标：左侧服务器列表和文件区的文件夹、文件图标改为跟随主题配色；文件按类型区分：文本、代码、压缩包、图片、音视频、PDF。
+- **改进**：主题：所有深色主题的图表和标签底色更通透。
+- **修复**：终端：`rz`、`sz` 选择文件或保存位置时，对话框开多久都不会超时。
+- **修复**：终端：取消 `sz` 立即停止，传到一半也可以，终端里不再出现乱码。
+- **修复**：终端：`rz` 上传的文件保留原来的时间和权限，各种文字的文件名都保持原样。
+- **修复**：IP 质量：不再显示英文“PREMIUM FIELD”，缺少的内容尽量由其他来源补上，补不上的显示“—”。
+- **修复**：IP 质量：某个来源没有代理类型时，不再漏掉其他来源查到的结果。
+
 ## [1.7.0] — 2026-12-24
 
 ### Added
